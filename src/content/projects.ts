@@ -2,6 +2,8 @@ export type ProjectStatus = "shipped" | "in-progress" | "planning" | "considerin
 export interface Project {
   slug: string; title: string; tagline: string; blurb: string; tags: string[];
   status: ProjectStatus; timeframe: string; group: "featured" | "ongoing" | "study";
+  /** false keeps a project off the homepage list; its own page still exists. */
+  home?: boolean;
   media?: { src: string; alt: string; width: number; height: number; caption: string };
   links?: { label: string; href: string; external: boolean }[];
 }
@@ -48,14 +50,9 @@ export const PROJECTS: Project[] = [
   {
     slug: "wit", title: "WIT", tagline: "A habit tracker with room for rest days",
     blurb: "A working prototype that tracks scheduled habits, awards XP, and treats a planned rest day differently from a missed habit.",
-    tags: ["JavaScript", "Canvas", "Local storage"], status: "in-progress", timeframe: "2026–present", group: "ongoing",
+    tags: ["JavaScript", "Canvas", "Local storage"], home: false, status: "in-progress", timeframe: "2026–present", group: "ongoing",
     media: { src: "/media/projects/wit.webp", alt: "WIT habit dashboard showing seeded example history", width: 1280, height: 720, caption: "Prototype with seeded example history" },
     links: [{ label: "Open prototype", href: "/demos/wit/index.html#system", external: true }],
-  },
-  {
-    slug: "gladiator-dash", title: "Gladiator Dash timing", tagline: "An RFID timing design for One Army’s charity race",
-    blurb: "A paused design study exploring RFID readers, read zones, and an offline results pipeline. No race has been timed with this system.",
-    tags: ["RFID", "System design"], status: "considering", timeframe: "2026", group: "study",
   },
 ];
 export function getProject(slug: string): Project {

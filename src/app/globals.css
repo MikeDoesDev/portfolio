@@ -124,11 +124,6 @@ a { text-underline-offset: 5px; }
 .section-heading h2, .home-about h2, .contact-section h2, .about-prose h2 { font-family: var(--font-heading); font-size: clamp(1.6rem, 2.8vw, 2rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.3; }
 .section-heading h3 { font-family: var(--font-heading); font-size: 23px; font-weight: 500; letter-spacing: -.025em; }
 .section-heading > p { color: var(--color-muted); font-size: 13px; }
-.featured-work { display: grid; gap: 44px; }
-.project-feature { display: grid; grid-template-columns: 1.12fr 1fr; gap: 34px; align-items: center; }
-.project-image { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface); }
-.project-image img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: opacity .2s; }
-.project-image:hover img { opacity: .9; }
 .image-caption { display: block; padding: 9px 14px; font-size: 11px; color: var(--color-muted); }
 .project-status { font-size: 12px; color: var(--color-muted); display: flex; flex-wrap: wrap; gap: 9px; }
 .project-description h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.25; margin-top: 10px; }
@@ -137,7 +132,8 @@ a { text-underline-offset: 5px; }
 .project-tools { color: var(--color-muted); font-size: 11px; margin-top: 14px; }
 .project-actions { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 7px; }
 .project-actions .text-link { font-size: 13px; }
-.workbench { margin-top: 68px; }
+/* Homepage projects: one text list, no images. */
+.project-list { border-bottom: 1px solid var(--color-line); }
 .project-compact { padding-block: 24px; border-top: 1px solid var(--color-line); }
 .project-compact .project-description { display: grid; grid-template-columns: 240px 1fr; column-gap: 36px; }
 .project-compact .project-status { grid-column: 1; }
@@ -145,18 +141,54 @@ a { text-underline-offset: 5px; }
 .project-compact .project-description > p:not(.project-status):not(.project-tools) { grid-column: 2; grid-row: 1 / 4; margin: 0; }
 .project-compact .project-tools { grid-column: 1; }
 .project-compact .project-actions { grid-column: 2; }
-.experience-list { border-top: 1px solid var(--color-line); }
-.experience-entry { border-bottom: 1px solid var(--color-line); }
-.experience-entry summary { list-style: none; display: grid; grid-template-columns: 12px 1fr auto 16px; align-items: center; gap: 20px; padding: 23px 0; cursor: pointer; }
-.experience-entry summary::-webkit-details-marker { display: none; }
-.experience-dot { width: 7px; height: 7px; border: 1px solid var(--color-copper); border-radius: 50%; }
-.experience-entry[open] .experience-dot { background: var(--color-copper); }
-.experience-name { display: grid; gap: 2px; }
-.experience-name strong { font-size: 16px; font-weight: 500; }
-.experience-name > span, .experience-date { font-size: 13px; color: var(--color-muted); }
-.expand-mark::before { content: '+'; color: var(--color-copper); font-size: 22px; }
-.experience-entry[open] .expand-mark::before { content: '−'; }
-.experience-entry > p { margin: -3px 35px 26px 32px; max-width: 660px; color: var(--color-muted); font-size: 15px; }
+/* Experience accordion, after camstone.vercel.app: a timeline line through the
+   logos, one entry open at a time, logos in grey until hovered or opened, and
+   skill chips that turn sage and link to the work when a project uses them. */
+.xp-list { position: relative; display: grid; gap: 4px; }
+.xp-list.has-logos::before { content: ""; position: absolute; left: 24px; top: 16px; bottom: 16px; width: 1px; background: var(--color-line); }
+.xp-head { display: flex; align-items: flex-start; gap: 20px; width: 100%; padding: 12px 8px 12px 0; border-radius: 10px; text-align: left; cursor: pointer; transition: background-color .2s; }
+.xp-head:hover { background: #33291f06; }
+.xp-logo { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 5px; overflow: hidden; border: 1px solid var(--color-line); border-radius: 9px; background: #fff; font-family: var(--font-heading); font-size: 14px; font-weight: 600; color: var(--color-copper); filter: grayscale(1); opacity: .75; transition: filter .5s, opacity .5s; }
+.xp-logo img { width: 100%; height: 100%; object-fit: contain; }
+.xp-head:hover .xp-logo, .xp-item[data-open] .xp-logo { filter: none; opacity: 1; }
+.xp-text { flex: 1; min-width: 0; padding-top: 2px; }
+.xp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.xp-top strong { font-size: 18px; font-weight: 500; }
+.xp-date { flex: none; font-size: 13px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.xp-org { display: block; font-size: 14px; color: var(--color-muted); }
+.xp-chevron { flex: none; width: 18px; height: 18px; margin-top: 7px; fill: none; stroke: var(--color-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.xp-item[data-open] .xp-chevron { transform: rotate(180deg); }
+.xp-panel { display: grid; grid-template-rows: 0fr; opacity: 0; margin-left: 12px; transition: grid-template-rows .4s ease-out, opacity .4s ease-out; }
+.xp-item[data-open] .xp-panel { grid-template-rows: 1fr; opacity: 1; }
+/* Without logos (projects, websites) the row text starts at a small inset instead. */
+.xp-list:not(.has-logos) .xp-head { padding-left: 12px; }
+.has-logos .xp-panel { margin-left: 68px; }
+.xp-panel > div { overflow: hidden; }
+.xp-body { padding: 2px 16px 20px 0; }
+.xp-body > p { max-width: 660px; color: var(--color-muted); font-size: 15px; }
+.xp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.xp-chip { display: inline-block; padding: 2px 9px; border: 1px solid var(--color-line); border-radius: 6px; background: #fff; font-size: 12px; color: var(--color-muted); }
+.xp-chip.is-used { border-color: #5c684455; background: #8b9a6e1f; color: var(--color-copper); }
+.xp-chip.is-used::after { content: " ↗"; font-size: 10px; }
+.xp-chip.is-used:hover { background: #8b9a6e33; }
+.xp-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; }
+.xp-related { display: inline-block; font-size: 14px; font-weight: 500; color: var(--color-fg); text-decoration: underline; text-decoration-color: #a8ae99; }
+.xp-related:hover { text-decoration-color: var(--color-fg); }
+/* An entry reached from a chip or a "See the…" / "From…" link flashes once. */
+.project-compact:target, .xp-item:target { animation: target-flash 1.6s ease-out; border-radius: 10px; }
+@keyframes target-flash { from { background: #8b9a6e33; } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .xp-panel, .xp-chevron, .xp-logo { transition: none; } .project-compact:target, .xp-item:target { animation: none; } }
+@media (max-width: 700px) {
+  .xp-list.has-logos::before { left: 20px; }
+  .xp-head { gap: 14px; }
+  .xp-logo { width: 40px; height: 40px; }
+  .xp-text { display: flex; flex-direction: column; }
+  .xp-top { display: contents; }
+  .xp-date { order: 1; }
+  .xp-top strong { font-size: 16px; }
+  .has-logos .xp-panel { margin-left: 54px; }
+  .xp-body { padding-right: 4px; }
+}
 .home-about { display: grid; grid-template-columns: 240px 1fr; gap: 36px; padding-top: 64px; }
 .home-about p { color: var(--color-muted); font-size: 16px; margin-bottom: 16px; }
 .contact-section { padding-block: 64px 78px; }
@@ -202,15 +234,8 @@ a { text-underline-offset: 5px; }
   .hero-links { gap: 10px 20px; margin-top: 22px; }
   .section-space { padding-block: 34px; }
   .section-heading { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-  .project-feature { grid-template-columns: 1fr; gap: 20px; }
-  .featured-work { gap: 38px; }
   .project-compact .project-description { display: block; }
   .project-compact .project-description > p:not(.project-status):not(.project-tools) { margin-top: 14px; }
-  .workbench { margin-top: 44px; }
-  .experience-entry summary { grid-template-columns: 10px 1fr 16px; gap: 12px; }
-  .experience-date { grid-column: 2; grid-row: 2; }
-  .expand-mark { grid-column: 3; grid-row: 1 / 3; }
-  .experience-entry > p { margin-left: 22px; margin-right: 8px; }
   .home-about { grid-template-columns: 1fr; gap: 18px; }
   .site-footer { flex-direction: column; gap: 4px; }
   .site-footer > p { align-self: start; }

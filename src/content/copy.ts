@@ -5,23 +5,30 @@ export const HOME = {
   introduction: "I build things that make life easier and faster. Lately, that’s meant a class-scheduling tool and an interactive model of a Raspberry Pi. I like figuring out how things work, then making something useful with what I learn.",
   availability: "Looking for a summer 2027 internship",
   workTitle: "Selected work", workNote: "A few things you can explore.",
-  ongoingTitle: "On my workbench", ongoingNote: "Working prototypes and a design I’ve set aside.",
+  websitesTitle: "Websites", websitesNote: "Sites I’ve built for teams I’m part of.",
   aboutTitle: "A little about me",
   about: "I’m studying Electrical and Computer Engineering with minors in Mathematics and AI in Business. I’m interested in the connection between the software I write and the hardware it runs on.",
   contactTitle: "Have an opportunity in mind?",
   contact: "I’m looking for a summer 2027 internship in software, embedded systems, or hardware. I’d like to hear what you’re working on.",
 };
+// Websites built for teams Michael is part of, newest first. Shown under the projects.
+export const WEBSITES = [
+  { id: "tamubaja", name: "Texas A&M Baja SAE", url: "https://www.tamubaja.com", label: "tamubaja.com", role: "Built it", date: "2026", description: "The team’s site, which I built from scratch: home, car, team, and sponsor pages, with a sponsor inquiry form. Teammates update its content through plain YAML files, with no code needed.", tags: ["Next.js", "TypeScript", "Tailwind"] },
+  { id: "gladiatordash", name: "Gladiator Dash", url: "https://gladiatordash.com", label: "gladiatordash.com", role: "Helped build", date: "2026", description: "The site for One Army’s charity obstacle race. I built the Giveback, FAQ, and Raffle pages and the interactive sponsor wall.", tags: ["HTML", "CSS", "JavaScript"] },
+];
 // Newest first. Roles held in one organization share an entry.
+// home: false keeps an entry off the homepage without losing its text. A skill that
+// matches a project or website tag is highlighted and links to that work.
 export const EXPERIENCE = [
-  { role: "Head Business Lead", organization: "Texas A&M Baja SAE", date: "Aug 2026–present", description: "I run the business side of the team: recruitment and operations across accounting, sponsor relations, social media, financing, and operations. I’m the main contact for our project managers and university sponsors, and I pitch companies for the funding and donated materials the team needs." },
-  { role: "AI Trainer", organization: "Handshake", date: "Jul 2026–present", description: "A part-time, remote role." },
-  { role: "Computer Architecture Study Abroad", organization: "Queen’s University Belfast", date: "Summer 2026", description: "I studied computer architecture and visited AMD in Dublin, where I met with R&D leaders to learn about their compute stack and FPGA-accelerated neural networks." },
-  { role: "Class Candidate Advisor", organization: "One Army", date: "May 2026–present", description: "I’m one of eight advisors. I lead a group of seven or eight new members through a semester-long class project: a fundraiser, a service project in Bryan–College Station, and rebuilding one of last year’s Gladiator Dash obstacles. I joined as a general member in September 2025, building obstacles and bringing in local sponsors. Together, we raised a record $185,000 in 2026." },
-  { role: "Second Year Counselor", organization: "TAMU Fish Camp", date: "Feb 2026–present", description: "Fish Camp welcomes incoming freshmen to Texas A&M before their first semester. I was a first-year counselor in 2025 and came back as a second-year counselor for 2026." },
-  { role: "Member", organization: "IEEE", date: "Aug 2025–present", description: "I go to IEEE seminars, workshops, and industry events, take on small hands-on projects, and meet other electrical engineering students." },
-  { role: "Website Developer & Fundraising Manager", organization: "TAMU FORME", date: "May 2025–present", description: "FORME is a freshman leadership organization at Texas A&M. I built and run its website on its own domain, and I plan its fundraising: events, corporate sponsorships, and an online campaign. Reaching out to companies led to several sponsorships." },
-  { role: "Private Tennis Instructor", organization: "Self-employed", date: "Summer 2024–present", description: "I built an independent coaching practice from zero to more than 20 active students. Teaching has given me practice breaking a difficult skill into something someone can try." },
-  { role: "Tennis Professional", organization: "John Newcombe Tennis Ranch", date: "May–Aug 2024", description: "A summer at a tennis camp in New Braunfels, Texas. As a co-court leader, I worked alongside Division I and semi-pro players to teach campers the fundamentals. As a counselor, I looked after three cabin groups of 25 campers each week and led a group of 60 in tennis and teamwork." },
+  { role: "Head Business Lead", organization: "Texas A&M Baja SAE", skills: ["Sponsor relations", "Recruiting", "Fundraising", "Next.js"], related: { label: "See the team site", href: "#site-tamubaja" }, logo: "/media/logos/baja-sae.webp", date: "Aug 2026–present", description: "I run the business side of the team: recruitment and operations across accounting, sponsor relations, social media, financing, and operations. I’m the main contact for our project managers and university sponsors, and I pitch companies for the funding and donated materials the team needs." },
+  { role: "AI Trainer", organization: "Handshake", home: false, date: "Jul 2026–present", description: "A part-time, remote role." },
+  { role: "Computer Architecture Study Abroad", organization: "Queen’s University Belfast", skills: ["Computer architecture", "Verilog", "Simulation"], related: { label: "See the processor", href: "#project-single-cycle-processor" }, logo: "/media/logos/qub.webp", date: "Summer 2026", description: "I studied computer architecture and visited AMD in Dublin, where I met with R&D leaders to learn about their compute stack and FPGA-accelerated neural networks." },
+  { role: "Class Candidate Advisor", organization: "One Army", skills: ["Leadership", "Fundraising", "Sponsor outreach", "JavaScript"], related: { label: "See the Gladiator Dash site", href: "#site-gladiatordash" }, logo: "/media/logos/one-army.webp", date: "May 2026–present", description: "I’m one of eight advisors. I lead a group of seven or eight new members through a semester-long class project: a fundraiser, a service project in Bryan–College Station, and rebuilding one of last year’s Gladiator Dash obstacles. I joined as a general member in September 2025, building obstacles and bringing in local sponsors. Together, we raised a record $185,000 in 2026." },
+  { role: "Second Year Counselor", organization: "TAMU Fish Camp", home: false, logo: "/media/logos/fish-camp.webp", date: "Feb 2026–present", description: "Fish Camp welcomes incoming freshmen to Texas A&M before their first semester. I was a first-year counselor in 2025 and came back as a second-year counselor for 2026." },
+  { role: "Member", organization: "IEEE", home: false, logo: "/media/logos/ieee.webp", date: "Aug 2025–present", description: "I go to IEEE seminars, workshops, and industry events, take on small hands-on projects, and meet other electrical engineering students." },
+  { role: "Website Developer & Fundraising Manager", organization: "TAMU FORME", home: false, logo: "/media/logos/forme.webp", date: "May 2025–present", description: "FORME is a freshman leadership organization at Texas A&M. I built and run its website on its own domain, and I plan its fundraising: events, corporate sponsorships, and an online campaign. Reaching out to companies led to several sponsorships." },
+  { role: "Private Tennis Instructor", organization: "Self-employed", home: false, date: "Summer 2024–present", description: "I built an independent coaching practice from zero to more than 20 active students. Teaching has given me practice breaking a difficult skill into something someone can try." },
+  { role: "Tennis Professional", organization: "John Newcombe Tennis Ranch", home: false, date: "May–Aug 2024", description: "A summer at a tennis camp in New Braunfels, Texas. As a co-court leader, I worked alongside Division I and semi-pro players to teach campers the fundamentals. As a counselor, I looked after three cabin groups of 25 campers each week and led a group of 60 in tennis and teamwork." },
 ];
 export const ABOUT = {
   title: "A little more about me",
@@ -35,7 +42,7 @@ export const ABOUT = {
   service: [
     "I joined One Army, a service and leadership organization at Texas A&M, in September 2025. Since May 2026, I’ve been one of its eight Class Candidate Advisors. I lead a group of seven or eight new members through their first semester, from a fundraiser and a community service project to rebuilding one of last year’s Gladiator Dash obstacles.",
     "We support Still Creek Ranch, which provides family-style homes for children in crisis. I go on Fridays to spend time with the boys there: basketball, football, cards, and conversation.",
-    "Gladiator Dash helps fund that work. In 2026, we raised a record $185,000. It’s also what got me interested in designing an RFID race-timing system, a project I’ve currently set aside.",
+    "Gladiator Dash helps fund that work. In 2026, we raised a record $185,000.",
   ],
   outsideTitle: ["When I touch", "grass"], // the last word is drawn overgrown with grass
   outside: "I coach tennis, read, and travel when I can. I’ve built my coaching practice to more than 20 active students. At A&M, I also lead the business team for Baja SAE and counsel incoming freshmen at Fish Camp.",

@@ -57,12 +57,4 @@ export const CASE_STUDIES: Record<Project["slug"], CaseStudy> = {
       { heading: "What remains", paragraphs: ["This is a working prototype, not a released mobile app. Sync, account storage, and a mobile implementation are future work. I want to learn more from using the habit rules before expanding the infrastructure."] },
     ],
   },
-  "gladiator-dash": {
-    role: "I explored the requirements and architecture for an RFID timing system for One Army’s charity race. The project is paused; the hardware has not been validated at a race.",
-    sections: [
-      { heading: "Why race timing", paragraphs: ["Gladiator Dash helps fund One Army’s support for Still Creek Ranch. I wanted to explore whether owning the timing could give runners more useful results and give the organization more control over the event.", "This page describes proposed engineering work. It does not claim a completed system, achieved savings, or a proven runner capacity."] },
-      { heading: "The proposed system", paragraphs: ["The design considers an industrial RFID reader, antenna read zones, and a Raspberry Pi. Read events would be filtered and stored locally before being used to calculate times and display a leaderboard.", "Local storage would allow collection to continue without an internet connection. Cloud backup would be secondary to recording the reads at the event."] },
-      { heading: "What needs to be tested", paragraphs: ["Read reliability with wet tags, runners close together, duplicate reads, antenna placement, and reliable power all need physical tests. Event attendance is not the same as tested system capacity.", "The next useful step would be a small pilot with hardware and measured read accuracy. A pilot would give me a basis for comparing reliability and cost with existing timing services."] },
-    ],
-  },
 };

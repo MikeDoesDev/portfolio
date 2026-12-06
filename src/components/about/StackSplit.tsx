@@ -1,7 +1,6 @@
 const HARDWARE = [
   "FPGA (Xilinx, Verilog)",
   "Analog & digital circuits",
-  "RFID / LLRP",
   "Raspberry Pi",
   "Sensor networks",
   "Lab instrumentation",

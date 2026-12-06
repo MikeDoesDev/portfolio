@@ -1,4 +1,16 @@
-import { EXPERIENCE } from "@/content/copy";
+import Accordion, { type AccordionItem } from "./Accordion";
+import { experienceChips, experienceId, homeExperience } from "./connections";
+
+// Organizations without a logo get their initials on the same tile.
+const initials = (name: string) => name.split(/[\s-]+/).filter(word => /^[A-Z]/.test(word)).slice(0, 3).map(word => word[0]).join("");
+
 export default function Experience() {
-  return <section id="experience" className="site-width section-space experience-section"><div className="section-heading"><h2>Experience & involvement</h2><p>Engineering, leadership, and teaching.</p></div><div className="experience-list">{EXPERIENCE.map((item, index) => <details className="experience-entry" key={item.organization} open={index === 0}><summary><span className="experience-dot" aria-hidden="true" /><span className="experience-name"><strong>{item.role}</strong><span>{item.organization}</span></span><span className="experience-date">{item.date}</span><span className="expand-mark" aria-hidden="true" /></summary><p>{item.description}</p></details>)}</div></section>;
+  const items: AccordionItem[] = homeExperience.map(item => ({
+    id: experienceId(item.organization),
+    title: item.role, subtitle: item.organization, meta: item.date, body: item.description,
+    logo: item.logo, initials: initials(item.organization),
+    chips: experienceChips(item),
+    links: item.related ? [item.related] : [],
+  }));
+  return <section id="experience" className="site-width section-space experience-section"><div className="section-heading"><h2>Experience & involvement</h2><p>Engineering, leadership, and teaching.</p></div><Accordion items={items} variant="logos" /></section>;
 }

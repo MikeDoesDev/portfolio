@@ -1,0 +1,208 @@
+/* /minimal follows camstone.vercel.app's design system value for value: zinc on
+   #fafafa, Newsreader headings over Inter at 19px / 1.65, a 56rem column, Tailwind's
+   spacing scale. Tailwind equivalents are noted where they help find the source. */
+.site {
+  --surface: #fafafa;
+  --ink: #27272a;           /* body text */
+  --strong: #18181b;        /* zinc-900: headings, names, active links */
+  --body: #52525b;          /* zinc-600: paragraphs */
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --border: #e4e4e7;
+  --hover: #18181b06;       /* zinc-900 at 2.5% */
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+  --serif: var(--font-minimal-heading), Georgia, serif;
+  /* The orbit component reads the portfolio's tokens; map them onto this palette. */
+  --color-ink: var(--surface);
+  --color-line: var(--border);
+  --color-fg: var(--strong);
+  --color-muted: var(--muted);
+  --color-copper: var(--strong);
+  --font-heading: var(--serif);
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site ::selection { background: #e4e4e7; color: var(--strong); }
+.site a, .site button { -webkit-tap-highlight-color: transparent; }
+.site :is(a, button):focus-visible { outline: 2px solid var(--strong); outline-offset: 4px; border-radius: 4px; }
+/* max-w-4xl mx-auto px-6 */
+.container, .navInner, .footerInner { width: min(56rem, calc(100% - 48px)); margin-inline: auto; }
+.skipLink { position: fixed; left: 20px; top: -100px; z-index: 100; padding: 12px 18px; background: var(--strong); color: #fff; font-size: .875rem; }
+.skipLink:focus { top: 12px; }
+
+/* Scroll reveal: fade up 8px, staggered by --reveal-delay. Hidden only once the
+   observer is running, so the page never depends on script to be readable. */
+.site[data-reveal-ready] [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease-soft), transform .6s var(--ease-soft); transition-delay: var(--reveal-delay, 0ms); }
+.site[data-reveal-ready] [data-reveal][data-shown] { opacity: 1; transform: none; }
+
+/* Nav: fixed h-14, surface at 80% with a 12px blur; the border shows once scrolled. */
+.header { position: fixed; top: 0; inset-inline: 0; z-index: 50; background: #fafafacc; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .5s, box-shadow .5s; }
+.header[data-scrolled] { border-bottom-color: var(--border); }
+.navInner { height: 56px; display: flex; align-items: center; justify-content: space-between; }
+/* "amc" after the Palace racing team logo, kept nav-sized: chunky lowercase, a colour
+   per letter, a thin dark outline, a short brown extrusion down and to the left, and
+   letters tilted a little out of line. */
+.monogram { display: inline-flex; align-items: baseline; padding: 2px 2px 4px 6px; font-family: var(--font-monogram), sans-serif; font-size: 1.4rem; font-weight: 800; line-height: 1; letter-spacing: -.01em; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .5s, transform .5s; }
+.monogram span { display: inline-block; -webkit-text-stroke: .7px #2a180b; paint-order: stroke fill; text-shadow: -1px 1px 0 #6e3f1c, -2px 2px 0 #6e3f1c, -3px 3px 0 #5b3215, -3.5px 3.5px 0 #2a180b; transition: transform .25s; }
+.monogram span:nth-child(1) { color: #5b84d9; transform: rotate(-6deg) translateY(1px); }
+.monogram span:nth-child(2) { color: #f5a7c7; transform: rotate(4deg) translateY(-1px); margin-left: 1px; }
+.monogram span:nth-child(3) { color: #ef4a36; transform: rotate(-3deg) translateY(1px); margin-left: 1px; }
+.monogram:hover span { transform: none; }
+.header[data-past-hero] .monogram { opacity: 1; transform: none; pointer-events: auto; }
+.navLinks { position: relative; display: flex; gap: 32px; }
+.navLinks a { padding-block: 4px; font-size: .875rem; line-height: 1.25rem; color: var(--muted); transition: color .15s; }
+.navLinks a:hover, .navLinks a[aria-current] { color: var(--strong); }
+.navIndicator { position: absolute; bottom: -2px; height: 1px; background: var(--strong); transition: all .3s ease-out; }
+.progress { position: absolute; bottom: -1px; left: 0; width: 100%; height: 1px; background: #18181b99; transform: scaleX(var(--progress, 0)); transform-origin: left; transition: transform .15s ease-out; }
+.menuButton { display: none; color: #3f3f46; padding: 6px; margin-right: -6px; }
+.menuButton svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mobileMenu { display: none; }
+
+/* Hero: pt-32 pb-16 */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; padding-block: 128px 64px; scroll-margin-top: 80px; }
+.introduction h1 { font-family: var(--serif); font-size: 3rem; line-height: 1.25; font-weight: 500; color: var(--strong); margin-bottom: 16px; }
+/* "HELLO MY NAME IS" tag: centred above the role line, sized by the column. The tag is
+   a size container so its lettering scales with it; the canvas covers the whole tag,
+   letting the marker run over the white panel onto the red. */
+.nameTagHeading { display: flex; justify-content: center; margin-bottom: 32px; }
+.nameTag { position: relative; display: grid; grid-template-rows: auto 1fr; width: min(460px, 100%); aspect-ratio: 620 / 430; padding: 3.5% 3.5% 4%; border-radius: 20px; background: #df2128; transform: rotate(-2deg); container-type: inline-size; box-shadow: 0 1px 2px #0000002e, 0 14px 30px #0000001f; }
+.nameTag::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(155deg, #ffffff2e 0%, #ffffff00 38%); }
+.nameTagHello { display: block; padding-bottom: 3.2%; text-align: center; color: #fff; font-family: var(--font-name-tag), sans-serif; font-weight: 800; line-height: .86; }
+.nameTagHello b { display: block; font-size: 14.8cqi; letter-spacing: .01em; }
+.nameTagHello span { display: block; margin-top: 1%; font-size: 5.5cqi; letter-spacing: .03em; }
+.nameTagPanel { display: block; border-radius: 4px; background: #fff; }
+.nameTag canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.position { font-size: 1.125rem; line-height: 1.75rem; color: var(--muted); margin-bottom: 32px; }
+.position strong { font-weight: 400; color: var(--strong); }
+.dot { color: var(--faint); margin-inline: 8px; }
+/* A parent company after the employer: "Collins Aerospace (RTX)". */
+.parent { font-style: italic; color: var(--faint); }
+.place { color: var(--faint); }
+.bio { max-width: 42rem; color: var(--body); margin-bottom: 40px; }
+.heroLinks { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .875rem; line-height: 1.25rem; }
+.heroLinks a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
+.heroLinks a:hover { color: var(--strong); text-decoration-color: var(--strong); }
+.heroLinks svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.orbit { margin: 0; justify-self: end; }
+.orbit > div { width: 150px; height: 150px; }
+.orbit :global(.orbit-node) { border-color: var(--border); background: #fff; box-shadow: none; }
+.orbit :global(.orbit-label) { font-size: .75rem; color: var(--muted); background: var(--surface); }
+
+/* Sections: py-20, h2 text-4xl serif mb-12 */
+.section { padding-block: 80px; scroll-margin-top: 56px; }
+.section > h2 { font-family: var(--serif); font-size: 2.25rem; line-height: 2.5rem; font-weight: 500; color: var(--strong); margin-bottom: 48px; }
+
+/* Racing-decal section heading: white die-cut vinyl with a two-layer shadow and a
+   slight tilt, a red plate with a glossy sheen, and a white keyline. Straightens on hover. */
+.stickerHeading { margin-bottom: 48px; line-height: 0; }
+.sticker { display: inline-block; padding: 6px; border-radius: 11px; background: #fff; transform: rotate(-1.5deg); filter: drop-shadow(0 1px 1px #00000038) drop-shadow(0 8px 14px #00000024); transition: transform .3s var(--ease-soft); }
+.stickerHeading:hover .sticker { transform: rotate(0) scale(1.03); }
+.stickerPlate { position: relative; display: block; overflow: hidden; padding: 8px; border-radius: 6px; background: #e1251b; }
+.stickerPlate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, #ffffff42 0%, #ffffff00 40%); }
+.stickerKeyline { display: block; padding: 8px 18px; border: 2px solid #fff; border-radius: 4px; }
+.stickerKeyline svg { display: block; height: 44px; width: auto; overflow: visible; }
+/* Experience: electric blue plate. Its letters have no outline padding, so a slightly
+   shorter svg gives the same letter height as Projects. */
+.stickerBlue { background: #1d4fc4; }
+.stickerBlue .stickerKeyline svg { height: 39px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Experience: timeline line through the logos, one entry open at a time. */
+.timeline { position: relative; display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.timeline::before { content: ""; position: absolute; left: 24px; top: 12px; bottom: 12px; width: 1px; background: var(--border); }
+.experienceItem { position: relative; }
+.experienceItem h3 { font: inherit; }
+.experienceTrigger { display: flex; align-items: flex-start; gap: 20px; width: calc(100% + 24px); margin-inline: -12px; padding: 12px; border-radius: 8px; text-align: left; transition: background-color .15s; }
+button.experienceTrigger { cursor: pointer; }
+button.experienceTrigger:hover { background: var(--hover); }
+.badge { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin-top: 4px; overflow: hidden; border-radius: 8px; background: #fff; font-size: 1rem; color: var(--muted); }
+.badge::after { content: ""; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px #0000001a; }
+.badge img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.experienceIdentity { flex: 1; min-width: 0; }
+.roleLine { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.role { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; color: var(--strong); }
+.date { flex: none; font-size: .875rem; line-height: 1.25rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.organization { display: block; font-size: 1rem; line-height: 1.5rem; color: var(--muted); }
+.dateBelow { display: none; }
+.chevron { flex: none; width: 18px; height: 18px; margin-top: 8px; fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s, stroke .15s; }
+button.experienceTrigger:hover .chevron { stroke: var(--muted); }
+.experienceItem[data-open] .chevron { transform: rotate(180deg); }
+.experiencePanel { display: grid; grid-template-rows: 0fr; opacity: 0; margin: 0 16px 0 68px; transition: grid-template-rows .4s ease-out, opacity .4s ease-out; }
+.experienceItem[data-open] .experiencePanel { grid-template-rows: 1fr; opacity: 1; }
+.panelClip { min-height: 0; overflow: hidden; }
+.experienceBody { padding: 4px 0 20px; }
+.experienceBody p { font-size: 1rem; line-height: 1.625; color: var(--body); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
+.tags li { padding: 2px 8px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--border); font-size: .75rem; line-height: 1rem; color: var(--muted); }
+
+/* Projects: groups of border-t pt-8, a 12rem sticky summary beside the list. */
+.projectGroups { display: grid; gap: 64px; }
+.projectGroup { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 40px; padding-top: 32px; border-top: 1px solid var(--border); scroll-margin-top: 96px; }
+.groupSummary { position: sticky; top: 96px; align-self: start; }
+.groupSummary .badge { width: 40px; height: 40px; margin: 0 0 16px; border-radius: 6px; font-size: .875rem; }
+.groupSummary .badge::after { border-radius: 6px; }
+.groupSummary h3 { font-family: var(--serif); font-size: 1.5rem; line-height: 1.375; font-weight: 500; color: var(--strong); }
+.groupSummary p { margin-top: 8px; font-size: .875rem; line-height: 1.625; color: var(--muted); }
+.projectList { display: grid; gap: 8px; margin-top: -16px; }
+.project { position: relative; margin-inline: -16px; padding: 16px; border-radius: 8px; transition: background-color .15s; }
+.project:hover { background: var(--hover); }
+.project::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 1px; background: var(--strong); transform: scaleY(0); opacity: 0; transition: all .3s; }
+.project:hover::before { transform: scaleY(1); opacity: 1; }
+.projectHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 4px; }
+.projectHeading h4 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; color: var(--strong); }
+.projectMeta { flex: none; display: flex; align-items: center; gap: 16px; font-size: .875rem; line-height: 1.25rem; color: var(--faint); }
+.projectStatus { font-size: .875rem; color: var(--faint); margin-bottom: 4px; }
+.projectDescription { max-width: 42rem; margin-bottom: 12px; font-size: 1rem; line-height: 1.5; color: var(--body); }
+.projectList .tags { margin-top: 0; }
+.projectLinks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+.projectLinks a { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; color: var(--faint); transition: color .15s; }
+.projectLinks a:hover { color: var(--strong); }
+.sourceNote { margin-top: 10px; font-size: .75rem; color: var(--faint); }
+
+/* Footer: py-12, a hairline, then text-xs faint on both ends. */
+.footer { padding-block: 48px; }
+.footerInner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--border); font-size: .75rem; line-height: 1rem; color: var(--faint); }
+.footerLinks { display: flex; gap: 20px; }
+.footerLinks a { transition: color .15s; }
+.footerLinks a:hover { color: var(--strong); }
+
+/* Below md (768px), as on camstone: links move into a menu, groups stack. */
+@media (max-width: 767px) {
+  .navLinks { display: none; }
+  .menuButton { display: inline-flex; }
+  .header:has(.mobileMenu[data-open]) { background: var(--surface); border-bottom-color: var(--border); }
+  .mobileMenu[data-open] { display: grid; gap: 4px; padding: 8px 0 16px; width: min(56rem, calc(100% - 48px)); margin-inline: auto; }
+  .mobileMenu a { padding-block: 8px; font-size: .875rem; color: var(--muted); }
+  .mobileMenu a[aria-current] { color: var(--strong); }
+  .about { grid-template-columns: 1fr; gap: 32px; padding-top: 112px; }
+  .introduction h1 { font-size: 2.25rem; line-height: 1.25; }
+  .orbit { justify-self: center; --orbit-r: clamp(96px, 26vw, 130px) !important; }
+  .projectGroup { grid-template-columns: 1fr; gap: 24px; }
+  .groupSummary { position: static; }
+  .projectList { margin-top: 0; }
+}
+
+/* Below sm (640px): the experience date moves under the organization. */
+@media (max-width: 639px) {
+  .timeline::before { display: none; }
+  .roleLine .date { display: none; }
+  .dateBelow { display: block; font-size: .875rem; line-height: 1.25rem; color: var(--faint); }
+  .experiencePanel { margin-left: 0; }
+  .projectHeading { flex-wrap: wrap; gap: 2px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *, .site *::before, .site *::after { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .header, .skipLink, .footerLinks { display: none; }
+  .experiencePanel { grid-template-rows: 1fr; opacity: 1; }
+  .groupSummary { position: static; }
+}
